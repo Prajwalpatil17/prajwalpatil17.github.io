@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    /* Everything is sized in rem, so raising the root size scales the whole
+       layout up on big monitors instead of leaving it tiny in the middle. */
+    font-size: 16px;
+  }
+  @media (min-width: 1920px) { html { font-size: 18px; } }  /* Full HD+ */
+  @media (min-width: 2560px) { html { font-size: 21px; } }  /* 1440p / ultrawide */
+  @media (min-width: 3200px) { html { font-size: 26px; } }  /* 4K */
+
+  html, body {
+    overflow-x: clip; /* no sideways scrolling on phones */
+  }
+
+  body {
+    @apply bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-gray-100 antialiased;
+    min-height: 100vh;
+    background-attachment: fixed;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  ::selection {
+    @apply bg-primary-500/40 text-white;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/10 backdrop-blur-lg border border-white/20 rounded-xl shadow-xl;
+  }
+
+  .glass-dark {
+    @apply bg-gray-900/50 backdrop-blur-lg border border-gray-700/50 rounded-xl shadow-xl;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-lg font-semibold hover:from-primary-600 hover:to-primary-700 transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-primary-500/20 transform hover:-translate-y-0.5;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-white/10 backdrop-blur-md text-white rounded-lg font-semibold border border-white/20 hover:bg-white/20 transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:border-primary-400/40;
+  }
+
+  .section-padding {
+    @apply py-14 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-400 to-primary-600 bg-clip-text text-transparent;
+  }
+
+  .page-title {
+    @apply text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4 text-center gradient-text leading-tight pb-1;
+  }
+
+  .page-subtitle {
+    @apply text-base sm:text-lg text-gray-400 text-center max-w-3xl mx-auto mb-8 sm:mb-12;
+  }
+
+  .chip {
+    @apply px-3 py-1 text-sm rounded-full bg-primary-500/20 text-primary-300 border border-primary-500/30;
+  }
+
+  .input {
+    /* text-base keeps iOS Safari from zooming in when a field is tapped */
+    @apply w-full mt-1 px-4 py-3 text-base rounded-lg bg-gray-900/60 border border-gray-700 text-gray-100 placeholder-gray-500 focus:outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-500/30 transition;
+  }
+}
+
+/* Scroll reveal — toggled by the useReveal hook */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  body { background-attachment: scroll; } /* fixed backgrounds jank on touch devices */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
